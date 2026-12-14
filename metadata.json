@@ -1,0 +1,56 @@
+{
+  "name": "paymoslabs-paymos",
+  "version": "1.0.0",
+  "author": "Paymos Labs",
+  "summary": "Manage Paymos crypto payment gateway configuration, HMAC-SHA256 signing, and webhook verification.",
+  "license": "Apache-2.0",
+  "source": "https://github.com/Paymos-labs/puppet-paymos",
+  "project_page": "https://paymos.io/docs/overview",
+  "issues_url": "https://github.com/Paymos-labs/puppet-paymos/issues",
+  "dependencies": [],
+  "operatingsystem_support": [
+    {
+      "operatingsystem": "Debian",
+      "operatingsystemrelease": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "operatingsystem": "Ubuntu",
+      "operatingsystemrelease": [
+        "22.04",
+        "24.04"
+      ]
+    },
+    {
+      "operatingsystem": "RedHat",
+      "operatingsystemrelease": [
+        "8",
+        "9"
+      ]
+    },
+    {
+      "operatingsystem": "Rocky",
+      "operatingsystemrelease": [
+        "8",
+        "9"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "name": "puppet",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    }
+  ],
+  "tags": [
+    "paymos",
+    "crypto",
+    "payments",
+    "stablecoin",
+    "webhooks",
+    "hmac",
+    "fintech"
+  ]
+}

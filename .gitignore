@@ -1,0 +1,8 @@
+.bundle/
+vendor/
+pkg/
+Gemfile.lock
+coverage/
+*.tar.gz
+__pycache__/
+.DS_Store

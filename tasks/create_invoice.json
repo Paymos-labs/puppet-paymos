@@ -1,0 +1,59 @@
+{
+  "puppet_task_version": 1,
+  "supports_noop": false,
+  "description": "Create a Paymos hosted-checkout invoice via the Paymos Merchant API.",
+  "input_method": "stdin",
+  "files": [
+    "paymos/lib/"
+  ],
+  "parameters": {
+    "api_key": {
+      "description": "Paymos Payment API key (pk_live_* or pk_test_*).",
+      "type": "String[1]",
+      "sensitive": true
+    },
+    "api_secret": {
+      "description": "Paymos Payment API secret (sk_live_* or sk_test_*).",
+      "type": "String[1]",
+      "sensitive": true
+    },
+    "project_id": {
+      "description": "Paymos project identifier (prj_*).",
+      "type": "String[1]"
+    },
+    "amount": {
+      "description": "Invoice amount formatted as a decimal string.",
+      "type": "String[1]"
+    },
+    "currency": {
+      "description": "3-letter ISO 4217 fiat currency code or supported Paymos crypto asset symbol.",
+      "type": "String[1]"
+    },
+    "external_order_id": {
+      "description": "Merchant order / idempotency identifier.",
+      "type": "String[1]"
+    },
+    "network": {
+      "description": "Optional preferred deposit network.",
+      "type": "Optional[String[1]]"
+    },
+    "customer_fee_percent": {
+      "description": "Optional payer fee pass-through percentage (0-100).",
+      "type": "Optional[Integer[0, 100]]"
+    },
+    "client_id": {
+      "description": "Optional merchant client identifier.",
+      "type": "Optional[String[1]]"
+    },
+    "base_url": {
+      "description": "HTTPS base URL for the Paymos Merchant API.",
+      "type": "Optional[Pattern[/\\Ahttps:\\/\\/[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*(?::(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}))?\\z/]]",
+      "default": "https://api.paymos.io"
+    },
+    "timeout": {
+      "description": "HTTP timeout in seconds (1-120).",
+      "type": "Optional[Integer[1, 120]]",
+      "default": 30
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "puppet_task_version": 1,
+  "supports_noop": false,
+  "description": "Query the Paymos Merchant API /v1/time endpoint to inspect server Unix time and local clock skew.",
+  "input_method": "stdin",
+  "files": [
+    "paymos/lib/"
+  ],
+  "parameters": {
+    "base_url": {
+      "description": "HTTPS base URL for the Paymos Merchant API.",
+      "type": "Optional[Pattern[/\\Ahttps:\\/\\/[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*(?::(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}))?\\z/]]",
+      "default": "https://api.paymos.io"
+    },
+    "api_key": {
+      "description": "Optional Paymos API key (pk_live_*, pk_test_*, rk_live_*, or rk_test_*).",
+      "type": "Optional[String[1]]",
+      "sensitive": true
+    },
+    "api_secret": {
+      "description": "Optional Paymos API secret (sk_live_* or sk_test_*).",
+      "type": "Optional[String[1]]",
+      "sensitive": true
+    },
+    "timeout": {
+      "description": "HTTP timeout in seconds (1-120).",
+      "type": "Optional[Integer[1, 120]]",
+      "default": 15
+    }
+  }
+}

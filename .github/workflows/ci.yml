@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.2', '3.3']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby ${{ matrix.ruby }}
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run RSpec unit and 20/20 conformance test suite
+        run: bundle exec rspec --format documentation
+
+      - name: Lint metadata.json
+        run: bundle exec metadata-json-lint --strict-dependencies --strict-license metadata.json
+
+      - name: Validate Puppet manifests and EPP templates
+        run: |
+          bundle exec puppet parser validate manifests/*.pp
+          bundle exec puppet epp validate templates/*.epp
+
+      - name: Lint Puppet manifests (strict warnings + documentation)
+        run: bundle exec puppet-lint --fail-on-warnings --relative manifests/
+
+      - name: Build and verify Puppet Forge release tarball
+        run: |
+          python3 scripts/build_forge_tarball.py
+          test -f pkg/paymoslabs-paymos-1.0.0.tar.gz

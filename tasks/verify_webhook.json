@@ -1,0 +1,38 @@
+{
+  "puppet_task_version": 1,
+  "supports_noop": false,
+  "description": "Verify a Paymos X-Webhook-Signature header offline against a raw UTF-8 webhook payload.",
+  "input_method": "stdin",
+  "files": [
+    "paymos/lib/"
+  ],
+  "parameters": {
+    "signature_header": {
+      "description": "Raw X-Webhook-Signature header value (t=<unix>,v1=<hex>).",
+      "type": "String[1]"
+    },
+    "raw_body": {
+      "description": "Exact raw UTF-8 webhook request body bytes.",
+      "type": "String[1]"
+    },
+    "secret": {
+      "description": "Paymos webhook signing secret (whsec_*).",
+      "type": "String[1]",
+      "sensitive": true
+    },
+    "tolerance_seconds": {
+      "description": "Maximum allowed timestamp skew in seconds (0-86400).",
+      "type": "Optional[Integer[0, 86400]]",
+      "default": 300
+    },
+    "now": {
+      "description": "Optional Unix timestamp override for deterministic verification.",
+      "type": "Optional[Integer[0]]"
+    },
+    "parse_event": {
+      "description": "Validate and return parsed event metadata when signature verification succeeds.",
+      "type": "Optional[Boolean]",
+      "default": false
+    }
+  }
+}

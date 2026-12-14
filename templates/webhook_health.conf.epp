@@ -1,0 +1,19 @@
+<%- |
+  String[1] $instance_name,
+  String[1] $bind_address,
+  Integer[1024, 65535] $listen_port,
+  String[1] $webhook_path,
+  Integer[1, 3600] $tolerance_seconds,
+  Integer[256, 10485760] $max_body_bytes,
+  Optional[Sensitive[String[1]]] $webhook_secret = undef
+| -%>
+# Managed by Puppet (paymoslabs-paymos::webhook_health). Do not edit manually.
+PAYMOS_WEBHOOK_HEALTH_INSTANCE=<%= paymos::format_env_value($instance_name) %>
+PAYMOS_WEBHOOK_BIND_ADDRESS=<%= paymos::format_env_value($bind_address) %>
+PAYMOS_WEBHOOK_LISTEN_PORT=<%= $listen_port %>
+PAYMOS_WEBHOOK_PATH=<%= paymos::format_env_value($webhook_path) %>
+PAYMOS_WEBHOOK_TOLERANCE_SECONDS=<%= $tolerance_seconds %>
+PAYMOS_WEBHOOK_MAX_BODY_BYTES=<%= $max_body_bytes %>
+<%- if $webhook_secret != undef { -%>
+PAYMOS_WEBHOOK_SECRET=<%= paymos::format_env_value($webhook_secret, 'webhook_secret') %>
+<%- } -%>
